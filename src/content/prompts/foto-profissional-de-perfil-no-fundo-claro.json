@@ -1,0 +1,20 @@
+{
+  "order": 10,
+  "title": "Foto profissional de perfil no fundo claro",
+  "category": "profissional",
+  "summary": "Substitui o tênis segurado na mão mantendo a perspectiva 90° em primeira pessoa, cadarços soltos naturais, tapete e iluminação da foto base.",
+  "model": "Nano Banana Pro",
+  "aspectRatio": "3:4",
+  "resultImage": "/prompts/Generating_corporate_headshot_fr…_2e6c9dde_2K.jpg",
+  "referenceImages": [
+    {
+      "src": "/prompts/e86439925ee125ec02412d2ef61237b3.jpg",
+      "role": "Foto Original"
+    },
+    {
+      "src": "/prompts/d851033a9b807681d8702feb237973a8.jpg",
+      "role": "Selfie de referência"
+    }
+  ],
+  "promptText": "<generation_task>\n  <objective>\n    Generate a highly realistic, cinematic, and professional corporate headshot of the subject from the user's selfie (image_1.png), perfectly matching the precise lighting, grading, pose, expression, and mood of the style reference (image_0.png).\n  </objective>\n\n  <style_and_composition_reference id=\"image_0.png\">\n    <pose_and_attitude>\n      The subject is positioned in a three-quarter profile, looking thoughtfully upward and off-camera to the left. The expression is serious, contemplative, and naturally confident (no smile).\n    </pose_and_attitude>\n    <lighting_and_grading>\n      Cinematic, natural side-lighting (chiaroscuro) coming from the left, highlighting facial contours while casting soft shadows on the right. Subdued, natural window-like reflections on the eyeglass lenses. Desaturated, natural, cool color palette.\n    </lighting_and_grading>\n    <camera_and_quality>\n      Medium-format look, filmed-like fine grain, tack-sharp focus on the eyes, very shallow depth of field with a softly blurred, solid, pale, cool grey-blue background. Chest-up framing (close-up).\n    </camera_and_quality>\n    <wardrobe_and_styling>\n      A textured, high-quality, medium-to-light grey crewneck sweater showing fine knit patterns at the collar and shoulders. Classic, matte black-framed eyeglasses fitted naturally to the face.\n    </wardrobe_and_styling>\n  </style_and_composition_reference>\n\n  <subject_fidelity_reference id=\"image_1.png\">\n    <identity_retention>\n      Maintain the exact, unmistakable facial identity of the person from image_1.png, including their specific eye shape, natural eyebrow density, nose structure, jawline, and mouth.\n    </identity_retention>\n    <facial_features>\n      Keep natural skin textures, tone, and any unique markers such as beauty spots/moles on the cheek or face, as seen in image_1.png. Preserve the exact hair type, volume, and natural color (wavy, dark, natural styling). Retain subtle natural features (like an earring if present and visible, but adapted to the professional look).\n    </facial_features>\n  </subject_fidelity_reference>\n\n  <execution_instructions>\n    <integration>\n      Seamlessly merge the specific, younger identity and facial geometry of image_1.png into the exact 3/4 upward-looking profile pose, lighting, and glasses of image_0.png. Ensure the glasses fit naturally on the face of the subject from image_1.png while keeping their eyes visible through the lens.\n    </integration>\n    <authenticity_checks>\n      Avoid any artificial, overly smoothed \"AI look.\" Prioritize natural human skin pores, micro-details, natural hair stray fibers, and fabric textures. Focus on a natural professional appearance that honors both the subject's youth/features from image_1.png and the corporate, thoughtful gravitas of image_0.png.\n    </authenticity_checks>\n  </execution_instructions>\n</generation_task>"
+}
