@@ -1,0 +1,84 @@
+media:
+  - name: prompts
+    label: Imagens dos Prompts
+    input: public/prompts
+    output: /prompts
+    extensions: [png, jpg, jpeg, webp]
+
+content:
+  - name: prompts
+    label: Prompts
+    type: collection
+    path: src/content/prompts
+    format: json
+    filename: "{primary}.json"
+    view:
+      fields: [title, category, model, order]
+      primary: title
+      sort: [order, title]
+    fields:
+      - name: order
+        label: Ordem de exibição
+        type: number
+        default: 10
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: category
+        label: Categoria
+        type: select
+        required: true
+        options:
+          values:
+            - label: Foto Profissional
+              value: profissional
+            - label: Foto Dia a Dia
+              value: dia-a-dia
+            - label: Foto de Produtos
+              value: produtos
+            - label: Editorial & Moda
+              value: editorial
+      - name: summary
+        label: Descrição curta
+        type: text
+        required: true
+      - name: model
+        label: Modelo usado
+        type: string
+        default: Nano Banana Pro
+        required: true
+      - name: aspectRatio
+        label: Proporção
+        type: select
+        default: "3:4"
+        required: true
+        options:
+          values:
+            - "3:4"
+            - "4:5"
+            - "1:1"
+            - "16:9"
+      - name: resultImage
+        label: Foto principal (resultado)
+        type: image
+        media: prompts
+        required: true
+      - name: referenceImages
+        label: Imagens de referência
+        type: object
+        list: true
+        fields:
+          - name: src
+            label: Imagem
+            type: image
+            media: prompts
+            required: true
+          - name: role
+            label: Papel (ex. Pose e cenário, Produto)
+            type: string
+            required: true
+      - name: promptText
+        label: Texto do prompt
+        type: text
+        required: true

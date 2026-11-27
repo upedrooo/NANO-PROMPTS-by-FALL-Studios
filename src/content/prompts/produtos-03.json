@@ -1,0 +1,20 @@
+{
+  "order": 3,
+  "title": "Exibição Dupla de Tênis POV (Calçado e Lateral)",
+  "category": "produtos",
+  "summary": "Substitui o par de tênis mantendo um pé calçado sob o caimento natural da calça e o outro deitado de lado no tapete destacando perfil e solado.",
+  "model": "Nano Banana Pro",
+  "aspectRatio": "3:4",
+  "resultImage": "/prompts/produtos-03-main.jpg",
+  "referenceImages": [
+    {
+      "src": "/prompts/produtos-03-ref1.jpeg",
+      "role": "Pose e cenário"
+    },
+    {
+      "src": "/prompts/produtos-03-ref2.jpg",
+      "role": "Produto (tênis)"
+    }
+  ],
+  "promptText": "<dual_state_replacement_engine> \n    <task_parameters> \n        <objective>Execute a contextual replacement of sneakers in a dual-display composition. One \nsneaker is being worn (interacting with denim/pants), and the other is placed on its side on the \ncarpet. Maintain exact environment, perspective, and garment drape from the base \nimage.</objective> \n        <ai_role>Expert Fashion Photographer and CGI Texture Artist.</ai_role> \n    </task_parameters> \n \n    <input_sources> \n        <base_context_image>Use the provided photo of the person wearing sneakers on a carpet \nas the master reference for: Camera Angle (90-degree POV), Background (shag carpet texture), \nand Outfit (denim fabric, wash, and specific drape/stacking over the shoe).</base_context_image> \n        <target_sneaker_model>Use the provided product image of the new sneaker as the absolute \nsource for color, material, and branding.</target_sneaker_model> \n    </input_sources> \n \n    <composition_and_perspective> \n        <camera_lock>Strictly maintain the high-angle, first-person perspective (looking down at \nfeet).</camera_lock> \n        <dual_placement_logic> \n            - **Left Shoe (Worn):** Partially covered by the pant leg. The sneaker must show realistic \ncompression as if a foot is inside. \n            - **Right Shoe (Display):** Placed flat on its lateral side, showing the profile, sole, and \nbranding clearly, positioned exactly as in the reference image. \n        </dual_placement_logic> \n    </composition_and_perspective> \n \n    <outfit_and_drape_fidelity> \n        <garment_replication>Replicate the specific denim/pants from the base image. Focus on the \nraw texture, the weight of the fabric, and exactly how it \"stacks\" or folds where it meets the tongue \nand heel of the sneaker.</garment_replication> \n        <interaction_shadows>Generate realistic shadows where the fabric of the pants casts onto \nthe sneaker, and where both sneakers meet the carpet fibers (ambient \nocclusion).</interaction_shadows> \n    </outfit_and_drape_fidelity> \n \n    <styling_and_realism_details> \n        <lace_styling_protocol> \n            Match the lacing style of the target sneaker model image. If the laces are loose, untied, or \ncasually draped, replicate this \"effortless\" look exactly. Do not default to a tight, professional knot \nunless the target model shows it. The laces should have a physical, three-dimensional presence. \n        </lace_styling_protocol> \n        <material_rendering> \n            Differentiate textures: The rough denim of the pants, the specific grain of the sneaker's \nleather/suede, and the individual fibers of the carpet. \n        </material_rendering> \n    </styling_and_realism_details> \n \n    <technical_specifications> \n        <quality>Hyper-realistic, 8k resolution, raw photo format, deep depth of field (no artificial \nbokeh), sharp focus across all elements.</quality> \n        <negative_prompt>floating items, inconsistent lighting, different pants, altered carpet texture, \nblurry logos, \"clean\" commercial knot on laces if the reference is loose.</negative_prompt> \n    </technical_specifications> \n</dual_state_replacement_engine>"
+}

@@ -1,0 +1,20 @@
+{
+  "order": 1,
+  "title": "Troca de Tênis em Perspectiva POV na Mão",
+  "category": "produtos",
+  "summary": "Substitui o tênis segurado na mão mantendo a perspectiva 90° em primeira pessoa, cadarços soltos naturais, tapete e iluminação da foto base.",
+  "model": "Nano Banana Pro",
+  "aspectRatio": "3:4",
+  "resultImage": "/prompts/produtos-01-main.jpg",
+  "referenceImages": [
+    {
+      "src": "/prompts/produtos-01-ref1.jpeg",
+      "role": "Pose e cenário"
+    },
+    {
+      "src": "/prompts/produtos-01-ref2.jpg",
+      "role": "Produto (tênis)"
+    }
+  ],
+  "promptText": "<perspective_replacement_pipeline> \n    <task_parameters> \n        <objective>Execute a high-fidelity item replacement within a specific, preserved context. \nIsolate a new sneaker from a provided image and place it into the existing hand-held pose from \nthe reference image, maintaining the exact perspective, environment, and realism constraints, \nincluding specific lace details.</objective> \n        <ai_role>Master of Photorealistic Perspective and Object Integration.</ai_role> \n    </task_parameters> \n \n    <input_sources> \n        <pose_context_input>Use the overhead, hand-held perspective and environment (shag \ncarpet, wall, viewer's feet) from [TARGET_POSE_IMAGE] as the static background and interaction \nframe. The hand and its specific grip must remain identical.</pose_context_input> \n        <new_item_input>Use the separate photo of the new, single sneaker (provided by \n[NEW_SNEAKER_IMAGE]) as the definitive source for the new item. Extract all materials, \nbranding, and colorways with high precision.</new_item_input> \n    </input_sources> \n \n    <composition_rules> \n        <pose_alignment>The new sneaker must be placed into the hand, replacing the old ones, \nmatching the exact size, orientation, and angle. The fingers of the hand must be seamlessly \nre-integrated to appear to grip the new sneaker naturally.</pose_alignment> \n        <perspective_lock>The 90-degree overhead, first-person perspective must be strictly locked. \nThe relative scale of all background elements and the viewer's feet remains \nunchanged.</perspective_lock> \n        <environmental_consistency>The specific fluffy wool carpet texture, light wall color, and the \noriginal sneakers and pants of the person on the floor must remain \nidentical.</environmental_consistency> \n    </composition_rules> \n \n    <realism_and_detailing_constraints> \n        <item_fidelity>Preserve all textures and materials of the new sneaker (e.g., leather quality, \nstitching patterns, branding details) without distortion.</item_fidelity> \n        <lighting_and_integration>The light source must remain soft and natural, matching the \noriginal. Generate precise contact shadows (ambient occlusion) where the fingers touch the new \nsneaker, ensuring physical presence.</lighting_and_integration> \n        <lace_fidelity_crucial_instruction> \n            <instruction_description>The laces must *not* be perfectly tied or organized into neat \nbows. They must be threaded through the eyelets but left deliberately loose, draped casually, and \nallowed to fall naturally. Avoid neat, tied loops.</instruction_description> \n            <specific_visuals>Include details like loose loops cascading over the tongue, lace ends \ndraped over the side of the shoe, and an overall relaxed, untied look. The new sneaker should \nlook ready to be casually handled, not perfectly laced for a storefront display.</specific_visuals> \n        </lace_fidelity_crucial_instruction> \n    </realism_and_detailing_constraints> \n \n    <technical_specifications> \n        <image_quality>Photorealistic, 8k resolution, raw photo quality with hyper-detailed textures \nand materials.</image_quality> \n        <output_depth>Maintain deep focus across the entire scene, from the handheld sneaker to \nthe carpet fibers and the viewer's feet.</output_depth> \n    </technical_specifications> \n</perspective_replacement_pipeline>"
+}
