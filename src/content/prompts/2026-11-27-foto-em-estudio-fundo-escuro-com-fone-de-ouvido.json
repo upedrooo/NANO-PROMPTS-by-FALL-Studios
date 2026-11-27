@@ -1,0 +1,18 @@
+{
+  "title": "Foto em estúdio fundo escuro com fone de ouvido",
+  "category": "profissional",
+  "model": "Nano Banana Pro",
+  "aspectRatio": "3:4",
+  "resultImage": "/prompts/f6c1ff1046s.jpg",
+  "referenceImages": [
+    {
+      "src": "/prompts/f6c1ff31046.jpg",
+      "role": "Selfie de referência"
+    },
+    {
+      "src": "/prompts/f6c1ff11046.jpg",
+      "role": "Imagem de Contexto"
+    }
+  ],
+  "promptText": "<generation_task>\n  <objective>\n    Generate a highly realistic, cinematic, and editorial portrait headshot of the subject from the user's selfie (image_1.png), perfectly matching the precise moody lighting, color grading, pose, expression, and atmosphere of the style reference (image_0.png).\n  </objective>\n\n  <style_and_composition_reference id=\"image_0.png\">\n    <pose_and_attitude>\n      The subject is captured from a slight low-angle three-quarter perspective, with the head tilted slightly back, looking upward and off-camera to the right. The expression is focused, calm, determined, and introspective (no smile).\n    </pose_and_attitude>\n    <lighting_and_grading>\n      Dramatic, low-key moody studio lighting with a soft key light illuminating the left side of the face and neck, transitioning into deep, rich shadows on the right side (chiaroscuro). A subtle, warm rim light outlines the back edge of the hair and ear. Deep, dark charcoal-grey tonal grading with natural, slightly warm skin tones and rich contrast.\n    </lighting_and_grading>\n    <camera_and_quality>\n      Portrait lens look (85mm), shallow depth of field, tack-sharp focus on the eyes and facial contours, fine photographic grain, and a seamless, dark matte charcoal-grey studio background with generous negative space above the head. Chest-up framing.\n    </camera_and_quality>\n    <wardrobe_and_styling>\n      A clean, minimalist solid matte-black crewneck t-shirt that blends subtly into the dark shadows of the scene. Modern, minimalist white and silver wireless earbuds worn naturally in both ears.\n    </wardrobe_and_styling>\n  </style_and_composition_reference>\n\n  <subject_fidelity_reference id=\"image_1.png\">\n    <identity_retention>\n      Maintain the exact, unmistakable facial identity of the person from image_1.png, including their specific eye shape, natural eyebrow density, nose structure, jawline, chin, and mouth.\n    </identity_retention>\n    <facial_features>\n      Keep authentic skin textures, tone, and any unique markers such as beauty spots/moles on the face or neck, as seen in image_1.png. Preserve the exact hair type, volume, length, and natural color (wavy, dark, natural styling) while catching the subtle rim light along the edges.\n    </facial_features>\n  </subject_fidelity_reference>\n\n  <execution_instructions>\n    <integration>\n      Seamlessly merge the specific identity and facial geometry of image_1.png into the exact upward-looking 3/4 low-angle pose, low-key chiaroscuro lighting, black crewneck t-shirt, and wireless earbuds of image_0.png. Ensure the earbuds sit naturally in the ears of the subject from image_1.png without obscuring their ear anatomy.\n    </integration>\n    <authenticity_checks>\n      Avoid any artificial, overly smoothed \"AI look\" or crushed, featureless blacks. Prioritize natural human skin pores, micro-details, natural hair strands illuminated by the rim light, and subtle cotton fabric texture on the black t-shirt. Focus on a striking, modern editorial portrait that honors the exact likeness from image_1.png and the moody, confident intensity of image_0.png.\n    </authenticity_checks>\n  </execution_instructions>\n</generation_task>"
+}
