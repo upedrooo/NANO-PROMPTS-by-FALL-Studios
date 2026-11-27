@@ -1,3 +1,4 @@
+import promptTimestamps from 'virtual:prompt-order';
 import type { CategoryId, CategoryMeta, PromptItem } from '../types/prompt';
 import { resolveAssetUrl } from '../utils/assetUrl';
 
@@ -17,11 +18,11 @@ export const CATEGORIES: CategoryMeta[] = [
       'Retratos corporativos, headshots de estúdio e ambientações arquitetônicas com iluminação controlada.',
   },
   {
-    id: 'dia-a-dia',
-    label: 'Foto Dia a Dia',
-    shortLabel: 'Dia a Dia',
+    id: 'lifestyle',
+    label: 'Lifestyle',
+    shortLabel: 'Lifestyle',
     description:
-      'Cenas espontâneas de rotina, luz natural de janela e fotografia lifestyle sem aparência artificial.',
+      'Cenas espontâneas de rotina, luz natural e fotografia lifestyle sem aparência artificial.',
   },
   {
     id: 'produtos',
@@ -29,13 +30,6 @@ export const CATEGORIES: CategoryMeta[] = [
     shortLabel: 'Produtos',
     description:
       'Composições comerciais, flat lay e perspectivas reais para sneakers, vestuário e catálogo.',
-  },
-  {
-    id: 'editorial',
-    label: 'Editorial & Moda',
-    shortLabel: 'Editorial',
-    description:
-      'Lookbook minimalista, estudo de caimento de tecidos e direção de arte com estética de revista.',
   },
 ];
 
@@ -45,15 +39,23 @@ interface RawReferenceImage {
 }
 
 interface RawPromptFile {
-  order?: number;
   title: string;
-  category: Exclude<CategoryId, 'todos'>;
-  summary: string;
+  category: string;
   model: string;
   aspectRatio: string;
   resultImage: string;
   referenceImages?: RawReferenceImage[];
   promptText: string;
+}
+
+function normalizeCategory(raw: string): Exclude<CategoryId, 'todos'> {
+  if (raw === 'profissional' || raw === 'produtos' || raw === 'lifestyle') {
+    return raw;
+  }
+  if (raw === 'dia-a-dia') {
+    return 'lifestyle';
+  }
+  return 'produtos';
 }
 
 const promptModules = import.meta.glob<RawPromptFile>('../content/prompts/*.json', {
@@ -65,6 +67,7 @@ export const SEED_PROMPTS: PromptItem[] = Object.entries(promptModules)
   .map(([filePath, raw]) => {
     const fileName = filePath.split('/').pop() ?? 'prompt.json';
     const id = fileName.replace(/\.json$/i, '');
+    const createdAt = promptTimestamps[fileName] ?? 0;
 
     const referenceImages = (raw.referenceImages ?? [])
       .filter((ref): ref is { src: string; role?: string } => Boolean(ref?.src))
@@ -76,12 +79,11 @@ export const SEED_PROMPTS: PromptItem[] = Object.entries(promptModules)
       }));
 
     return {
-      order: raw.order ?? 999,
+      createdAt,
       item: {
         id,
         title: raw.title,
-        category: raw.category,
-        summary: raw.summary,
+        category: normalizeCategory(raw.category),
         model: raw.model,
         aspectRatio: raw.aspectRatio,
         resultImage: {
@@ -93,5 +95,5 @@ export const SEED_PROMPTS: PromptItem[] = Object.entries(promptModules)
       } satisfies PromptItem,
     };
   })
-  .sort((a, b) => a.order - b.order || a.item.id.localeCompare(b.item.id))
+  .sort((a, b) => b.createdAt - a.createdAt || b.item.id.localeCompare(a.item.id))
   .map((entry) => entry.item);

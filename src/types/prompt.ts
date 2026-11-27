@@ -1,9 +1,8 @@
 export type CategoryId =
   | 'todos'
   | 'profissional'
-  | 'dia-a-dia'
-  | 'produtos'
-  | 'editorial';
+  | 'lifestyle'
+  | 'produtos';
 
 export interface CategoryMeta {
   id: CategoryId;
@@ -23,7 +22,6 @@ export interface PromptItem {
   id: string;
   title: string;
   category: Exclude<CategoryId, 'todos'>;
-  summary: string;
   model: string;
   aspectRatio: string;
   resultImage: {

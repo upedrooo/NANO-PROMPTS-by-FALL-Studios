@@ -11,16 +11,12 @@ content:
     type: collection
     path: src/content/prompts
     format: json
-    filename: "{primary}.json"
+    filename: "{year}-{month}-{day}-{primary}.json"
     view:
-      fields: [title, category, model, order]
+      fields: [title, category, model]
       primary: title
-      sort: [order, title]
+      sort: [title, category]
     fields:
-      - name: order
-        label: Ordem de exibição
-        type: number
-        default: 10
       - name: title
         label: Título
         type: string
@@ -33,16 +29,10 @@ content:
           values:
             - label: Foto Profissional
               value: profissional
-            - label: Foto Dia a Dia
-              value: dia-a-dia
+            - label: Lifestyle
+              value: lifestyle
             - label: Foto de Produtos
               value: produtos
-            - label: Editorial & Moda
-              value: editorial
-      - name: summary
-        label: Descrição curta
-        type: text
-        required: true
       - name: model
         label: Modelo usado
         type: string

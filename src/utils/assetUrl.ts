@@ -4,5 +4,5 @@ export function resolveAssetUrl(path: string): string {
     return path;
   }
   const clean = path.replace(/^\/+/, '');
-  return `${import.meta.env.BASE_URL}${clean}`;
+  return encodeURI(`${import.meta.env.BASE_URL}${clean}`);
 }

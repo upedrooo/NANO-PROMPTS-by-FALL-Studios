@@ -1,8 +1,6 @@
 {
-  "order": 4,
   "title": "Foto profissional de perfil no fundo claro",
   "category": "profissional",
-  "summary": "Substitui o tênis segurado na mão mantendo a perspectiva 90° em primeira pessoa, cadarços soltos naturais, tapete e iluminação da foto base.",
   "model": "Nano Banana Pro",
   "aspectRatio": "3:4",
   "resultImage": "/prompts/Generating_corporate_headshot_fr…_2e6c9dde_2K.jpg",

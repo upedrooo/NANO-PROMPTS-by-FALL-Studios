@@ -1,8 +1,6 @@
 {
-  "order": 1,
   "title": "Troca de Tênis em Perspectiva POV na Mão",
   "category": "produtos",
-  "summary": "Substitui o tênis segurado na mão mantendo a perspectiva 90° em primeira pessoa, cadarços soltos naturais, tapete e iluminação da foto base.",
   "model": "Nano Banana Pro",
   "aspectRatio": "3:4",
   "resultImage": "/prompts/produtos-01-main.jpg",

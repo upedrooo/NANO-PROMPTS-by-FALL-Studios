@@ -6,7 +6,6 @@ import type { PromptItem } from '../types/prompt';
 interface PromptShowcaseCardProps {
   prompt: PromptItem;
   index: number;
-  categoryLabel: string;
   onOpenLightbox: (prompt: PromptItem, imageIndex: number) => void;
 }
 
@@ -38,7 +37,6 @@ async function copyTextToClipboard(text: string): Promise<boolean> {
 export function PromptShowcaseCard({
   prompt,
   index,
-  categoryLabel,
   onOpenLightbox,
 }: PromptShowcaseCardProps) {
   const [copied, setCopied] = useState(false);
@@ -136,24 +134,17 @@ export function PromptShowcaseCard({
         </div>
       </div>
 
-      {/* Coluna direita: Informacoes + Campo do prompt com botao unico de copiar */}
+      {/* Coluna direita: Titulo + Campo do prompt com botao unico de copiar */}
       <div className="flex min-w-0 flex-col lg:col-span-6">
-        <div className="flex items-baseline gap-3">
-          <span aria-hidden="true" className="marker text-fg-faint">
+        <div className="flex items-baseline gap-3.5">
+          <span aria-hidden="true" className="marker shrink-0 text-fg-faint">
             {markerNumber}
           </span>
-          <span className="font-mono text-[0.8125rem] font-medium text-blue-soft">
-            {categoryLabel}
-          </span>
+          <h2 className="display-3 text-fg">{prompt.title}</h2>
         </div>
 
-        <h2 className="display-3 mt-3 text-fg">{prompt.title}</h2>
-        <p className="mt-3 max-w-[60ch] text-[0.9375rem] leading-relaxed text-fg-muted">
-          {prompt.summary}
-        </p>
-
         {/* Bloco de prompt copiavel em um clique */}
-        <div className="mt-6 overflow-hidden rounded-[var(--radius)] border border-line-strong bg-surface">
+        <div className="mt-5 overflow-hidden rounded-[var(--radius)] border border-line-strong bg-surface">
           <div className="flex items-center justify-between gap-3 border-b border-line bg-raised px-4 py-3 sm:px-5">
             <span className="font-mono text-[0.75rem] text-fg-faint">
               Prompt pronto

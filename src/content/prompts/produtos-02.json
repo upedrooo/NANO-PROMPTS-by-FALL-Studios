@@ -1,8 +1,6 @@
 {
-  "order": 2,
   "title": "Flat Lay de Look Completo sobre Tapete",
   "category": "produtos",
-  "summary": "Isola as peças de roupa e o calçado de uma foto vestida e organiza tudo visto de cima sobre o tapete, com dobras reais e sombras de contato.",
   "model": "Nano Banana Pro",
   "aspectRatio": "3:4",
   "resultImage": "/prompts/produtos-02-main.jpg",

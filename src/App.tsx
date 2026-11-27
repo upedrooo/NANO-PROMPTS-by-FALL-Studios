@@ -22,9 +22,8 @@ export default function App() {
     const map: Record<CategoryId, number> = {
       todos: SEED_PROMPTS.length,
       profissional: 0,
-      'dia-a-dia': 0,
+      lifestyle: 0,
       produtos: 0,
-      editorial: 0,
     };
     for (const item of SEED_PROMPTS) {
       map[item.category] = (map[item.category] ?? 0) + 1;
@@ -49,7 +48,6 @@ export default function App() {
       if (!q) return true;
       const haystack = [
         item.title,
-        item.summary,
         item.model,
         item.promptText,
         categoryLabelMap.get(item.category) ?? '',
@@ -108,9 +106,6 @@ export default function App() {
                     key={prompt.id}
                     prompt={prompt}
                     index={idx}
-                    categoryLabel={
-                      categoryLabelMap.get(prompt.category) ?? prompt.category
-                    }
                     onOpenLightbox={(p, imageIndex) =>
                       setLightboxState({ prompt: p, imageIndex })
                     }
