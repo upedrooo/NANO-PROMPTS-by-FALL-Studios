@@ -1,0 +1,18 @@
+{
+  "title": "Foto no elevador suéter azul",
+  "category": "lifestyle",
+  "model": "Nano Banana Pro",
+  "aspectRatio": "3:4",
+  "resultImage": "/prompts/f6c1ff10460.jpg",
+  "referenceImages": [
+    {
+      "src": "/prompts/f6c1ff1046a.jpg",
+      "role": "Selfie de referência"
+    },
+    {
+      "src": "/prompts/f6c1ff1046m.jpg",
+      "role": "Imagem de Contexto"
+    }
+  ],
+  "promptText": "<identity_synthesis_engine>\n    <task_parameters>\n        <objective>Perform a high-fidelity identity replacement. Replace the subject in the [CONTEXT_IMAGE] with the person from the [IDENTITY_ASSET_REFERENCE], focusing exclusively on physical likeness and skin tone accuracy while suppressing any non-conforming traits like tattoos.</objective>\n        <ai_role>Expert in Biometric Synthesis and Photorealistic Image Integration.</ai_role>\n    </task_parameters>\n\n    <source_mapping>\n        <identity_biometrics>\n            Use the 4-angle composite image as the master reference for:\n            - **Anatomy:** Facial structure, jawline, nose shape, and hair texture.\n            - **Skin Tone:** Replicate the exact melanin levels and skin undertones from the [IDENTITY_ASSET_REFERENCE]. Do not use the skin tone of the person in the [CONTEXT_IMAGE].\n            - **Exclusion Zone:** IGNORE all clothing, accessories, and backgrounds present in the [IDENTITY_ASSET_REFERENCE]. Use these images strictly for anatomical and physiognomic data.\n        </identity_biometrics>\n    </source_mapping>\n\n    <preservation_locks>\n        <outfit_and_context>\n            **STRICT LOCK:** Maintain the exact outfit (hoodie, t-shirt, jeans), accessories (glasses, jewelry), and environment from the [CONTEXT_IMAGE]. The new identity must be \"fitted\" into these clothes.\n        </outfit_and_context>\n        <lighting_integration>\n            Adapt the lighting on the new face to match the [CONTEXT_IMAGE] (e.g., warm indoor lighting, mirror reflections), but ensure the base skin tone remains faithful to the identity asset.\n        </lighting_integration>\n    </preservation_locks>\n\n    <fidelity_specifications>\n        <skin_integrity>\n            **NO TATTOOS:** Ensure the skin is completely clear of any ink, markings, or tattoos, even if they are present in the [CONTEXT_IMAGE]. The skin must be smooth and natural, matching the user's actual appearance.\n        </skin_integrity>\n        <seamless_transition>\n            Execute a perfect blend at the neckline and wrists. The hands from the [CONTEXT_IMAGE] should either be preserved or replaced to match the new skin tone and anatomical structure of the identity asset, but always without tattoos.\n        </seamless_transition>\n    </fidelity_specifications>\n\n    <technical_specifications>\n        <quality>Hyper-realistic, 8k resolution, raw photo quality, no \"AI-face\" smoothing.</quality>\n        <consistency>Ensure the hair from the [IDENTITY_ASSET_REFERENCE] is integrated naturally into the pose and perspective of the [CONTEXT_IMAGE].</consistency>\n    </technical_specifications>\n\n    <negative_prompt>\n        tattoos, ink on skin, body art, mismatched skin tones, asset clothing, double layers of clothes, blurry facial features, plastic skin, distorted glasses, inconsistent shadows, changing the original outfit.\n    </negative_prompt>\n</identity_synthesis_engine>\n"
+}
