@@ -38,7 +38,7 @@ export function Hero() {
               GOOGLE FLOW · NANO BANANA
             </span>
             <h1 className="display-2 mt-5 max-w-[min(26ch,100%)] text-balance text-fg">
-              Crie fotografias realistas com IA SEM gastar UM CENTAVO
+              Crie fotografias realistas com IA sem gastar NADA!
             </h1>
             <div className="mt-5 flex max-w-[min(58ch,100%)] flex-col gap-3">
               <p className="body-lg text-fg/90">
