@@ -1,0 +1,18 @@
+{
+  "title": "Homem sem camisa pilotando lancha em lago ou rio sob céu azul",
+  "category": "lifestyle",
+  "model": "Nano Banana Pro",
+  "aspectRatio": "3:4",
+  "resultImage": "/prompts/43bd02b9dbl.jpg",
+  "referenceImages": [
+    {
+      "src": "/prompts/43bd02b9db6.jpg",
+      "role": "Foto Original"
+    },
+    {
+      "src": "/prompts/43bd02b9da1.jpg",
+      "role": "Selfie de referência"
+    }
+  ],
+  "promptText": "<generation_task>\n  <objective>\n    Generate a realistic outdoor portrait using the First Reference Image as the strict template for pose, body geometry, wardrobe, lighting, and boat environment, replacing only the facial identity and hair with the person from the Second Reference Image.\n  </objective>\n\n  <style_and_composition_reference source=\"First Reference Image (Style and Pose)\">\n    <pose_and_attitude>\n      Strictly preserve the exact three-quarter side profile posture from the First Reference Image: standing at the boat helm angled left, left hand gripping the steering wheel, head turned left looking forward over the water with a calm, focused expression.\n    </pose_and_attitude>\n    <lighting_and_grading>\n      Natural bright daylight shaded by the boat's dark bimini canopy overhead, creating soft, even illumination on the skin with crisp sunny highlights along the back and shoulders against a clear blue sky and sunlit water.\n    </lighting_and_grading>\n    <camera_and_quality>\n      Candid smartphone photography look, vertical medium-to-three-quarter framing, crisp focus on the subject, showing the boat console, windshield, seats, black canopy top, calm water, and distant green shoreline.\n    </camera_and_quality>\n    <wardrobe_and_styling>\n      Keep the exact outfit from the First Reference Image: shirtless, wearing blue-and-white vertical striped swim shorts with a circular patch, a thin silver chain bracelet on the left wrist, and a subtle silver necklace.\n    </wardrobe_and_styling>\n  </style_and_composition_reference>\n\n  <subject_fidelity_reference source=\"Second Reference Image (Subject Identity)\">\n    <identity_retention>\n      Transfer the exact facial identity of the person in the Second Reference Image onto the side profile pose of the First Reference Image, preserving eye shape, eyebrows, nose, jawline, lips, natural skin marks, and natural facial hair state.\n    </identity_retention>\n    <hair_and_features>\n      Maintain the exact hair texture, volume, length, and natural color from the Second Reference Image, adapted naturally to the side profile and outdoor breeze.\n    </hair_and_features>\n  </subject_fidelity_reference>\n\n  <execution_instructions>\n    <integration>\n      Do not mirror, flip, or alter the pose, hand placement on the steering wheel, or clothing from the First Reference Image. Seamlessly blend the head and facial features of the Second Reference Image onto the exact body and posture of the First Reference Image.\n    </integration>\n    <authenticity_checks>\n      Avoid plastic skin or artificial smoothing. Maintain natural skin pores, realistic muscle and fabric textures, and authentic outdoor daylight shadows.\n    </authenticity_checks>\n  </execution_instructions>\n</generation_task>"
+}
