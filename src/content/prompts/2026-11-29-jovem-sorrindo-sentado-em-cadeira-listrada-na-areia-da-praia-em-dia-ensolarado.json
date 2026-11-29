@@ -1,0 +1,19 @@
+{
+  "title": "Jovem sorrindo sentado em cadeira listrada na areia da praia em dia ensolarado",
+  "category": "lifestyle",
+  "model": "Nano Banana Pro",
+  "aspectRatio": "3:4",
+  "resultImage": "/prompts/43bd02b9dg.jpg",
+  "referenceImages": [
+    {
+      "src": "/prompts/43bd02b9dbh.jpg",
+      "role": "Foto Original"
+    },
+    {
+      "src": "/prompts/43bd02b9d21-1.jpg",
+      "role": "Selfie de referência"
+    },
+    {}
+  ],
+  "promptText": "<generation_task>\n  <objective>\n    Generate a realistic outdoor beach portrait using the First Reference Image as the strict template for pose, lighting, attire, and beach environment, replacing only the facial identity and hair with the person from the Second Reference Image.\n  </objective>\n\n  <style_and_composition_reference source=\"First Reference Image (Style and Pose)\">\n    <pose_and_attitude>\n      Seated in a striped beach chair angled away, turning the head left over the left shoulder with a relaxed smile, left hand gripping the chair armrest.\n    </pose_and_attitude>\n    <lighting_and_grading>\n      Bright direct midday sunlight creating warm skin tones, crisp highlights along the back and shoulders, and natural beach shadows under a clear blue sky.\n    </lighting_and_grading>\n    <camera_and_quality>\n      Candid smartphone photography look, vertical medium framing, showing the blue striped beach chair, sand, colorful umbrellas, distant beachgoers, and ocean horizon.\n    </camera_and_quality>\n    <wardrobe_and_styling>\n      Shirtless, wearing black athletic shorts, sporty wrap-around black sunglasses, a thin silver chain necklace, and a small stud earring.\n    </wardrobe_and_styling>\n  </style_and_composition_reference>\n\n  <subject_fidelity_reference source=\"Second Reference Image (Subject Identity)\">\n    <identity_retention>\n      Transfer the exact facial identity from the Second Reference Image onto the over-the-shoulder profile pose, preserving nose, jawline, smile, natural skin marks, and natural facial hair state.\n    </identity_retention>\n    <hair_and_features>\n      Maintain the exact hair texture, volume, and natural color from the Second Reference Image, adapted naturally to the side angle and sunlight.\n    </hair_and_features>\n  </subject_fidelity_reference>\n\n  <execution_instructions>\n    <integration>\n      Do not mirror, flip, or alter the pose, chair position, or outfit from the First Reference Image. Seamlessly blend the head and facial features of the Second Reference Image onto the exact body and posture of the First Reference Image.\n    </integration>\n    <authenticity_checks>\n      Avoid plastic skin or artificial smoothing. Maintain natural skin pores, sand texture, and authentic harsh sunlight shadows.\n    </authenticity_checks>\n  </execution_instructions>\n</generation_task>"
+}
