@@ -1,0 +1,18 @@
+{
+  "title": "Lata de energético a flutuar em estúdio minimalista com gradiente cinzento escuro e sombra suave",
+  "category": "produtos",
+  "model": "Nano Banana Pro",
+  "aspectRatio": "3:4",
+  "resultImage": "/prompts/43bd02b9dsa-1.jpg",
+  "referenceImages": [
+    {
+      "src": "/prompts/43bd02b9dl.jpg",
+      "role": "Imagem de Contexto"
+    },
+    {
+      "src": "/prompts/43bd02b9da.jpg",
+      "role": "Foto do Produto"
+    }
+  ],
+  "promptText": "<generation_task>\n  <objective>\n    Generate a realistic promotional product photograph using the First Reference Image as the strict template for minimalist composition, floating placement, studio lighting, gradient backdrop, and soft shadow, while replacing the subject with the energy drink can from the Second Reference Image.\n  </objective>\n\n  <style_and_composition_reference source=\"First Reference Image (Style and Pose)\">\n    <pose_and_attitude>\n      Strictly preserve the exact minimalist floating composition and framing of the First Reference Image: the product floats centered in mid-air within a tall vertical frame with generous negative space above and below, casting a soft, diffused shadow onto an illuminated surface plane beneath it.\n    </pose_and_attitude>\n    <lighting_and_grading>\n      Sleek, controlled studio lighting featuring a smooth dark charcoal-to-grey vertical gradient backdrop, a soft diffused light pool on the lower floor/surface, and subtle rim/surface highlights across the floating object.\n    </lighting_and_grading>\n    <camera_and_quality>\n      Clean commercial studio product photography aesthetic, vertical framing, crisp focus on the floating product, smooth tonal gradients, and subtle natural photographic grain.\n    </camera_and_quality>\n    <wardrobe_and_styling>\n      Keep the exact floating height, minimalist composition, dark gradient backdrop, and soft lower shadow from the First Reference Image intact, replacing the floating subject with the energy drink can from the Second Reference Image.\n    </wardrobe_and_styling>\n  </style_and_composition_reference>\n\n  <product_fidelity_reference source=\"Second Reference Image (Product Identity)\">\n    <packaging_retention>\n      Transfer the exact energy drink can design from the Second Reference Image onto the floating can in the First Reference Image, preserving its exact colors, finish, graphics, logo, and typography without altering or inventing text.\n    </packaging_retention>\n    <proportions_and_orientation>\n      Adapt the energy drink can's cylindrical proportions and vertical stance naturally to the floating scale and camera perspective of the First Reference Image.\n    </proportions_and_orientation>\n  </product_fidelity_reference>\n\n  <execution_instructions>\n    <integration>\n      Do not mirror, flip, or alter the floating placement, lighting gradient, or soft shadow below from the First Reference Image. Seamlessly integrate the energy drink can from the Second Reference Image with realistic studio highlights and natural edge falloff.\n    </integration>\n    <authenticity_checks>\n      Avoid artificial smoothing, harsh CGI edges, or warped lettering/logos. Preserve authentic material texture, crisp typography, and realistic minimalist studio depth.\n    </authenticity_checks>\n  </execution_instructions>\n</generation_task>"
+}
