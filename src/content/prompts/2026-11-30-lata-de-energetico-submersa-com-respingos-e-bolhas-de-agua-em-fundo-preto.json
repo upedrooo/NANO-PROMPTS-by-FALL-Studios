@@ -1,0 +1,18 @@
+{
+  "title": "Lata de energético submersa com respingos e bolhas de água em fundo preto",
+  "category": "produtos",
+  "model": "Nano Banana Pro",
+  "aspectRatio": "3:4",
+  "resultImage": "/prompts/43bd02b9d21-2.jpg",
+  "referenceImages": [
+    {
+      "src": "/prompts/43bd02b9day.jpg",
+      "role": "Imagem de Contexto"
+    },
+    {
+      "src": "/prompts/43bd02b9da-1.jpg",
+      "role": "Foto do Produto"
+    }
+  ],
+  "promptText": "<generation_task>\n  <objective>\n    Generate a realistic promotional product photograph using the First Reference Image as the strict template for composition, underwater angle, water splashes, bubbles, lighting, and dark studio backdrop, while replacing the beverage can with the energy drink can from the Second Reference Image.\n  </objective>\n\n  <style_and_composition_reference source=\"First Reference Image (Style and Pose)\">\n    <pose_and_attitude>\n      Strictly preserve the exact diagonal tilt and placement of the First Reference Image: the slim cylindrical can is submerged diagonally (angled upward toward the upper right) below a dynamic water surface with splashing waves, air bubbles, and trailing bubble streams around the can, set in a vertical portrait composition.\n    </pose_and_attitude>\n    <lighting_and_grading>\n      Moody, high-contrast studio lighting illuminating the water surface ripples, splash crest, air bubbles, and metallic/matte highlights along the can against a deep, near-black background, with crisp reflections and natural shadow falloff.\n    </lighting_and_grading>\n    <camera_and_quality>\n      High-speed commercial product photography aesthetic, vertical framing, sharp focus on the submerged can and surrounding bubbles, subtle natural photographic grain, and realistic liquid refraction and motion.\n    </camera_and_quality>\n    <wardrobe_and_styling>\n      Keep the exact diagonal orientation, underwater immersion, splashing water surface, air bubbles, lighting setup, and deep black background from the First Reference Image intact, replacing only the can design with the energy drink can from the Second Reference Image.\n    </wardrobe_and_styling>\n  </style_and_composition_reference>\n\n  <product_fidelity_reference source=\"Second Reference Image (Product Identity)\">\n    <packaging_retention>\n      Transfer the exact energy drink can design from the Second Reference Image onto the can in the First Reference Image, preserving its exact colors, finish, graphics, logo, and typography without altering or inventing text.\n    </packaging_retention>\n    <proportions_and_orientation>\n      Adapt the energy drink can's proportions and diagonal upward-right orientation naturally to the scale, perspective, and underwater refraction of the can in the First Reference Image.\n    </proportions_and_orientation>\n  </product_fidelity_reference>\n\n  <execution_instructions>\n    <integration>\n      Do not mirror, flip, or alter the diagonal angle, water splash dynamics, bubble placement, or dark background from the First Reference Image. Seamlessly integrate the energy drink can from the Second Reference Image with realistic underwater lighting, highlights, and subtle water interaction.\n    </integration>\n    <authenticity_checks>\n      Avoid artificial smoothing, distorted liquid physics, or warped lettering/logos. Preserve crisp typography, realistic can finish, sharp bubble edges, and authentic high-speed studio realism.\n    </authenticity_checks>\n  </execution_instructions>\n</generation_task>"
+}
