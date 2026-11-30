@@ -1,0 +1,18 @@
+{
+  "title": "Fotografia promocional de bebida energética suspensa no ar com iluminação quente e fundo sombrio",
+  "category": "produtos",
+  "model": "Nano Banana Pro",
+  "aspectRatio": "3:4",
+  "resultImage": "/prompts/43bd02b9d2131.jpg",
+  "referenceImages": [
+    {
+      "src": "/prompts/43bd02b9dbb-1.jpg",
+      "role": "Imagem de Contexto"
+    },
+    {
+      "src": "/prompts/43bd02b9da-1.jpg",
+      "role": "Foto do Produto"
+    }
+  ],
+  "promptText": "<generation_task>\n  <objective>\n    Generate a realistic promotional product photograph using the First Reference Image as the strict template for composition, floating product placement, hand gesture, lighting, and dark out-of-focus background, while replacing the beverage can with the energy drink can from the Second Reference Image.\n  </objective>\n\n  <style_and_composition_reference source=\"First Reference Image (Style and Pose)\">\n    <pose_and_attitude>\n      Strictly preserve the exact floating composition and hand gesture of the First Reference Image: the slim cylindrical can hovers vertically in mid-air centered above an open, upturned hand with relaxed, slightly spread fingers and a thin silver link bracelet on the wrist, set in a vertical portrait frame.\n    </pose_and_attitude>\n    <lighting_and_grading>\n      Warm, directional studio/ambient light coming from the upper front-left, illuminating the floating can, the palm and fingers of the hand below, and the silver bracelet, while fading into a dark, softly blurred background with subtle warm out-of-focus highlights.\n    </lighting_and_grading>\n    <camera_and_quality>\n      Crisp commercial product photography aesthetic with shallow depth of field, vertical framing, sharp focus on the floating can and open hand, natural skin texture, and subtle photographic grain.\n    </camera_and_quality>\n    <wardrobe_and_styling>\n      Keep the exact mid-air vertical floating position, upturned hand gesture, silver bracelet, directional lighting, and dark out-of-focus background from the First Reference Image intact, replacing only the can design with the energy drink can from the Second Reference Image.\n    </wardrobe_and_styling>\n  </style_and_composition_reference>\n\n  <product_fidelity_reference source=\"Second Reference Image (Product Identity)\">\n    <packaging_retention>\n      Transfer the exact energy drink can design from the Second Reference Image onto the floating can in the First Reference Image, preserving its exact colors, finish, graphics, logo, and typography without altering or inventing text.\n    </packaging_retention>\n    <proportions_and_orientation>\n      Adapt the energy drink can's proportions and upright vertical floating stance naturally to the scale and perspective of the can in the First Reference Image.\n    </proportions_and_orientation>\n  </product_fidelity_reference>\n\n  <execution_instructions>\n    <integration>\n      Do not mirror, flip, or alter the hand position, floating height, lighting direction, or blurred dark background from the First Reference Image. Seamlessly integrate the energy drink can from the Second Reference Image with realistic edge highlights and natural lighting wrap.\n    </integration>\n    <authenticity_checks>\n      Avoid artificial smoothing, distorted fingers, or warped lettering/logos. Preserve authentic material texture, crisp typography, natural hand anatomy, and realistic photographic depth.\n    </authenticity_checks>\n  </execution_instructions>\n</generation_task>"
+}
