@@ -1,0 +1,18 @@
+{
+  "title": "Fotografia promocional de mulher a segurar lata de bebida energética com sorriso aberto em estúdio azul",
+  "category": "produtos",
+  "model": "Nano Banana Pro",
+  "aspectRatio": "3:4",
+  "resultImage": "/prompts/43bd02b9d2-1.jpg",
+  "referenceImages": [
+    {
+      "src": "/prompts/43bd02b9d11-1.jpg",
+      "role": "Imagem de Contexto"
+    },
+    {
+      "src": "/prompts/43bd02b9da.jpg",
+      "role": "Foto do Produto"
+    }
+  ],
+  "promptText": "<generation_task>\n  <objective>\n    Generate a realistic promotional product photograph using the First Reference Image as the strict template for composition, pose, lighting, and background, while replacing the beverage can with the product from the Second Reference Image.\n  </objective>\n\n  <style_and_composition_reference source=\"First Reference Image (Style and Pose)\">\n    <pose_and_attitude>\n      Strictly preserve the exact framing, model pose, and hand gesture of the First Reference Image: a smiling woman in a white long-sleeve top and light blue jeans standing against a solid blue backdrop, extending her right hand toward the camera while holding the beverage can forward.\n    </pose_and_attitude>\n    <lighting_and_grading>\n      Bright, clean commercial studio lighting with soft directional highlights across the model's skin, clothing, and the can's surface, set against a vibrant medium-blue studio background with subtle depth falloff.\n    </lighting_and_grading>\n    <camera_and_quality>\n      Crisp commercial advertising photography aesthetic, vertical framing, sharp focus on the held can and the model's face, with natural skin texture and subtle photographic grain.\n    </camera_and_quality>\n    <wardrobe_and_styling>\n      Keep the model, outfit (fitted off-white/cream knit top and light wash jeans), and blue backdrop from the First Reference Image intact, replacing only the held beverage can with the product from the Second Reference Image.\n    </wardrobe_and_styling>\n  </style_and_composition_reference>\n\n  <product_fidelity_reference source=\"Second Reference Image (Product Identity)\">\n    <packaging_retention>\n      Transfer the exact beverage can design from the Second Reference Image onto the can held in the First Reference Image, preserving its matte black finish, silver rim/top details, thin geometric line graphic, and white typography (\"FALL STUDIOS\", \"ENERGY DRINK\", \"CARBONATED BEVERAGE\").\n    </packaging_retention>\n    <proportions_and_orientation>\n      Match the cylindrical proportions, vertical orientation, and perspective of the can in the First Reference Image so it fits naturally in the model's fingers and hand grip.\n    </proportions_and_orientation>\n  </product_fidelity_reference>\n\n  <execution_instructions>\n    <integration>\n      Do not mirror, flip, or alter the model's pose, expression, clothing, or backdrop from the First Reference Image. Seamlessly place the exact can design from the Second Reference Image into the model's hand with realistic finger contact and lighting wrap.\n    </integration>\n    <authenticity_checks>\n      Avoid artificial smoothing, distorted fingers, or warped text/logo details. Keep realistic matte metal texture, natural studio highlights on the can edges, and authentic commercial photography realism.\n    </authenticity_checks>\n  </execution_instructions>\n</generation_task>"
+}
