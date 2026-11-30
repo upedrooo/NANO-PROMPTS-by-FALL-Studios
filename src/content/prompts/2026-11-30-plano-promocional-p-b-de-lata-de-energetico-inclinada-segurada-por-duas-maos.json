@@ -1,0 +1,18 @@
+{
+  "title": "Plano promocional P&B de lata de energético inclinada segurada por duas mãos",
+  "category": "produtos",
+  "model": "Nano Banana Pro",
+  "aspectRatio": "3:4",
+  "resultImage": "/prompts/43bd02b9dj.jpg",
+  "referenceImages": [
+    {
+      "src": "/prompts/43bd02b9d12.jpg",
+      "role": "Imagem de Contexto"
+    },
+    {
+      "src": "/prompts/43bd02b9da.jpg",
+      "role": "Foto do Produto"
+    }
+  ],
+  "promptText": "<generation_task>\n  <objective>\n    Generate a realistic promotional product photograph using the First Reference Image as the strict template for hand pose, tilt angle, lighting, condensation droplets, and high-contrast background, while replacing the beverage can with the energy drink can from the Second Reference Image.\n  </objective>\n\n  <style_and_composition_reference source=\"First Reference Image (Style and Pose)\">\n    <pose_and_attitude>\n      Strictly preserve the exact diagonal tilt angle and two-hand grip from the First Reference Image: both hands hold the slim cylindrical can tilted upward toward the upper right, with one hand supporting near the top rim and the other supporting near the base/lower body, accompanied by a dark wristband on the lower wrist.\n    </pose_and_attitude>\n    <lighting_and_grading>\n      Crisp, high-contrast black-and-white studio lighting against a pure white background, with deep dark shadows across the hands and arms, bright specular highlights on the can edges and condensation droplets, and clean monochrome contrast.\n    </lighting_and_grading>\n    <camera_and_quality>\n      Sharp commercial studio product photography aesthetic, vertical framing, fine cold condensation droplets and moisture texture across the can surface, crisp focus on the product and hands, and natural photographic grain.\n    </camera_and_quality>\n    <wardrobe_and_styling>\n      Keep the exact two-hand grip, diagonal orientation, moisture/condensation effect, dark wristband, and pure white background from the First Reference Image intact, replacing only the can design with the energy drink can from the Second Reference Image.\n    </wardrobe_and_styling>\n  </style_and_composition_reference>\n\n  <product_fidelity_reference source=\"Second Reference Image (Product Identity)\">\n    <packaging_retention>\n      Transfer the exact energy drink can design from the Second Reference Image onto the can in the First Reference Image, preserving its exact colors, finish, graphics, logo, and typography without altering or inventing text.\n    </packaging_retention>\n    <proportions_and_orientation>\n      Adapt the energy drink can's proportions and diagonal upward-right orientation naturally to the scale and perspective of the can held in the First Reference Image.\n    </proportions_and_orientation>\n  </product_fidelity_reference>\n\n  <execution_instructions>\n    <integration>\n      Do not mirror, flip, or alter the hand positions, diagonal tilt, or high-contrast composition from the First Reference Image. Seamlessly integrate the energy drink can from the Second Reference Image beneath realistic condensation droplets and lighting wrap.\n    </integration>\n    <authenticity_checks>\n      Avoid artificial smoothing, distorted fingers, or warped lettering/logos. Preserve natural hand anatomy, realistic water droplets, crisp typography, and authentic high-contrast studio realism.\n    </authenticity_checks>\n  </execution_instructions>\n</generation_task>"
+}
