@@ -1,6 +1,6 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight } from '@phosphor-icons/react';
+import { ArrowRight, Check, CircleNotch } from '@phosphor-icons/react';
 import type { PromptItem } from '../types/prompt';
 import { resolveAssetUrl } from '../utils/assetUrl';
 
@@ -9,7 +9,14 @@ interface AccessGateProps {
   onUnlock: (email: string) => void;
 }
 
-const COLUMN_OFFSETS = [
+const MOBILE_COLUMN_OFFSETS = ['-mt-4', '-mt-24'];
+
+const MOBILE_ASPECTS = [
+  ['aspect-[3/4]', 'aspect-square', 'aspect-[4/5]', 'aspect-[3/4]', 'aspect-[4/5]'],
+  ['aspect-[4/5]', 'aspect-[3/4]', 'aspect-square', 'aspect-[4/5]', 'aspect-[3/4]'],
+];
+
+const DESKTOP_COLUMN_OFFSETS = [
   '-mt-6',
   '-mt-16',
   '-mt-4',
@@ -18,13 +25,13 @@ const COLUMN_OFFSETS = [
   '-mt-12',
 ];
 
-const TILE_ASPECTS = [
-  ['aspect-[3/4]', 'aspect-[4/5]', 'aspect-square'],
-  ['aspect-[4/5]', 'aspect-[3/4]', 'aspect-[4/5]'],
-  ['aspect-square', 'aspect-[3/4]', 'aspect-[4/5]'],
-  ['aspect-[3/4]', 'aspect-square', 'aspect-[3/4]'],
-  ['aspect-[4/5]', 'aspect-[3/4]', 'aspect-square'],
-  ['aspect-[3/4]', 'aspect-[4/5]', 'aspect-[3/4]'],
+const DESKTOP_ASPECTS = [
+  ['aspect-[3/4]', 'aspect-[4/5]', 'aspect-square', 'aspect-[3/4]'],
+  ['aspect-[4/5]', 'aspect-[3/4]', 'aspect-[4/5]', 'aspect-square'],
+  ['aspect-square', 'aspect-[3/4]', 'aspect-[4/5]', 'aspect-[3/4]'],
+  ['aspect-[3/4]', 'aspect-square', 'aspect-[3/4]', 'aspect-[4/5]'],
+  ['aspect-[4/5]', 'aspect-[3/4]', 'aspect-square', 'aspect-[3/4]'],
+  ['aspect-[3/4]', 'aspect-[4/5]', 'aspect-[3/4]', 'aspect-square'],
 ];
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -32,13 +39,35 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export function AccessGate({ prompts, onUnlock }: AccessGateProps) {
   const [email, setEmail] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [isChecking, setIsChecking] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
+  const timersRef = useRef<number[]>([]);
 
-  const columns = useMemo(() => {
-    const latest = prompts.slice(0, 18);
+  useEffect(() => {
+    return () => {
+      for (const timerId of timersRef.current) {
+        window.clearTimeout(timerId);
+      }
+    };
+  }, []);
+
+  const mobileColumns = useMemo(() => {
+    const latest = prompts.slice(0, 10);
     const pool =
       latest.length > 0
-        ? Array.from({ length: 18 }, (_, i) => latest[i % latest.length])
+        ? Array.from({ length: 10 }, (_, i) => latest[i % latest.length])
+        : [];
+
+    return [
+      pool.filter((_, idx) => idx % 2 === 0),
+      pool.filter((_, idx) => idx % 2 === 1),
+    ];
+  }, [prompts]);
+
+  const desktopColumns = useMemo(() => {
+    const latest = prompts.slice(0, 24);
+    const pool =
+      latest.length > 0
+        ? Array.from({ length: 24 }, (_, i) => latest[i % latest.length])
         : [];
 
     return Array.from({ length: 6 }, (_, colIdx) =>
@@ -48,60 +77,87 @@ export function AccessGate({ prompts, onUnlock }: AccessGateProps) {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const cleaned = email.trim();
+    if (status !== 'idle') return;
 
+    const cleaned = email.trim();
     if (!EMAIL_PATTERN.test(cleaned)) {
       setError('Informe um e-mail válido para continuar.');
       return;
     }
 
     setError(null);
-    setIsChecking(true);
+    setStatus('loading');
 
-    window.setTimeout(() => {
-      onUnlock(cleaned);
-    }, 550);
+    const successTimer = window.setTimeout(() => {
+      setStatus('success');
+      const unlockTimer = window.setTimeout(() => {
+        onUnlock(cleaned);
+      }, 700);
+      timersRef.current.push(unlockTimer);
+    }, 3000);
+
+    timersRef.current.push(successTimer);
   };
+
+  const isBusy = status !== 'idle';
 
   return (
     <div className="relative flex min-h-[100dvh] items-center justify-center overflow-hidden bg-base text-fg">
-      {/* Grid de fotos recentes no fundo (estilo masonry) */}
+      {/* Grid de fotos recentes no fundo */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 select-none overflow-hidden"
       >
-        <div className="grid h-full w-full grid-cols-2 gap-3 px-3 sm:grid-cols-3 lg:grid-cols-6">
-          {columns.map((colItems, colIdx) => {
+        {/* Mobile: 2 colunas assimétricas cobrindo toda a altura */}
+        <div className="grid h-full w-full grid-cols-2 gap-3 px-3 sm:hidden">
+          {mobileColumns.map((colItems, colIdx) => (
+            <div
+              key={`m-col-${colIdx}`}
+              className={`flex flex-col gap-3 ${MOBILE_COLUMN_OFFSETS[colIdx]}`}
+            >
+              {colItems.map((item, rowIdx) => (
+                <div
+                  key={`m-${item.id}-${colIdx}-${rowIdx}`}
+                  className={`${MOBILE_ASPECTS[colIdx]?.[rowIdx] ?? 'aspect-[3/4]'} w-full shrink-0 overflow-hidden rounded-[var(--radius)] bg-surface`}
+                >
+                  <img
+                    src={item.resultImage.src}
+                    alt=""
+                    loading="eager"
+                    decoding="async"
+                    className="h-full w-full object-cover opacity-80"
+                  />
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+
+        {/* Tablet & Desktop: 3 a 6 colunas escalonadas */}
+        <div className="hidden h-full w-full gap-3 px-3 sm:grid sm:grid-cols-3 lg:grid-cols-6">
+          {desktopColumns.map((colItems, colIdx) => {
             const visibilityClass =
-              colIdx >= 3
-                ? 'hidden lg:flex'
-                : colIdx === 2
-                  ? 'hidden sm:flex'
-                  : 'flex';
+              colIdx >= 3 ? 'hidden lg:flex' : 'flex';
 
             return (
               <div
-                key={`col-${colIdx}`}
-                className={`${visibilityClass} flex-col gap-3 ${COLUMN_OFFSETS[colIdx]}`}
+                key={`d-col-${colIdx}`}
+                className={`${visibilityClass} flex-col gap-3 ${DESKTOP_COLUMN_OFFSETS[colIdx]}`}
               >
-                {colItems.map((item, rowIdx) => {
-                  const aspectClass =
-                    TILE_ASPECTS[colIdx]?.[rowIdx] ?? 'aspect-[3/4]';
-                  return (
-                    <div
-                      key={`${item.id}-${colIdx}-${rowIdx}`}
-                      className={`${aspectClass} w-full shrink-0 overflow-hidden rounded-[var(--radius)] bg-surface`}
-                    >
-                      <img
-                        src={item.resultImage.src}
-                        alt=""
-                        loading="eager"
-                        decoding="async"
-                        className="h-full w-full object-cover opacity-80"
-                      />
-                    </div>
-                  );
-                })}
+                {colItems.map((item, rowIdx) => (
+                  <div
+                    key={`d-${item.id}-${colIdx}-${rowIdx}`}
+                    className={`${DESKTOP_ASPECTS[colIdx]?.[rowIdx] ?? 'aspect-[3/4]'} w-full shrink-0 overflow-hidden rounded-[var(--radius)] bg-surface`}
+                  >
+                    <img
+                      src={item.resultImage.src}
+                      alt=""
+                      loading="eager"
+                      decoding="async"
+                      className="h-full w-full object-cover opacity-80"
+                    />
+                  </div>
+                ))}
               </div>
             );
           })}
@@ -157,7 +213,7 @@ export function AccessGate({ prompts, onUnlock }: AccessGateProps) {
                 if (error) setError(null);
               }}
               placeholder="seuemail@exemplo.com"
-              disabled={isChecking}
+              disabled={isBusy}
               aria-invalid={Boolean(error)}
               aria-describedby={error ? 'access-email-error' : undefined}
               className="flex-1 rounded-[var(--radius)] border border-white/20 bg-surface/90 px-4 py-3 text-[0.9375rem] text-fg backdrop-blur-md placeholder:text-fg-faint focus:border-blue focus:ring-1 focus:ring-blue focus:outline-none disabled:opacity-60"
@@ -165,11 +221,31 @@ export function AccessGate({ prompts, onUnlock }: AccessGateProps) {
 
             <button
               type="submit"
-              disabled={isChecking}
-              className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius)] bg-fg px-6 py-3 text-[0.875rem] font-semibold text-base transition-colors duration-200 hover:bg-white active:scale-[0.98] disabled:opacity-70"
+              disabled={isBusy}
+              aria-live="polite"
+              aria-label={
+                status === 'loading'
+                  ? 'Verificando acesso'
+                  : status === 'success'
+                    ? 'Acesso liberado'
+                    : 'Acessar'
+              }
+              className={`inline-flex h-[48px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius)] px-6 text-[0.875rem] font-semibold transition-colors duration-300 active:scale-[0.98] sm:min-w-[136px] ${
+                status === 'success'
+                  ? 'bg-emerald-500 text-white'
+                  : 'bg-fg text-base hover:bg-white'
+              }`}
             >
-              <span>{isChecking ? 'Verificando...' : 'Acessar'}</span>
-              {!isChecking && <ArrowRight size={15} weight="bold" />}
+              {status === 'idle' && (
+                <>
+                  <span>Acessar</span>
+                  <ArrowRight size={15} weight="bold" />
+                </>
+              )}
+              {status === 'loading' && (
+                <CircleNotch size={20} weight="bold" className="animate-spin" />
+              )}
+              {status === 'success' && <Check size={20} weight="bold" />}
             </button>
           </div>
 
