@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { MagnifyingGlass } from '@phosphor-icons/react';
+import { AccessGate } from './components/AccessGate';
 import { CategoryBar } from './components/CategoryBar';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -10,13 +11,37 @@ import { PromptShowcaseCard } from './components/PromptShowcaseCard';
 import { CATEGORIES, SEED_PROMPTS } from './data/prompts';
 import type { CategoryId, PromptItem } from './types/prompt';
 
+const ACCESS_STORAGE_KEY = 'nano_prompts_access_v1';
+
+function readInitialAccess(): boolean {
+  if (typeof window === 'undefined') return false;
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('gate') === '1') return false;
+  try {
+    return Boolean(localStorage.getItem(ACCESS_STORAGE_KEY));
+  } catch {
+    return false;
+  }
+}
+
 export default function App() {
+  const [hasAccess, setHasAccess] = useState<boolean>(() => readInitialAccess());
   const [activeCategory, setActiveCategory] = useState<CategoryId>('todos');
   const [searchQuery, setSearchQuery] = useState('');
   const [lightboxState, setLightboxState] = useState<{
     prompt: PromptItem;
     imageIndex: number;
   } | null>(null);
+
+  const handleUnlock = (email: string) => {
+    try {
+      localStorage.setItem(ACCESS_STORAGE_KEY, email);
+    } catch {
+      // Ignore storage quota or privacy-mode errors
+    }
+    setHasAccess(true);
+    window.scrollTo({ top: 0 });
+  };
 
   const counts = useMemo(() => {
     const map: Record<CategoryId, number> = {
@@ -64,6 +89,10 @@ export default function App() {
   );
 
   const isFilteringBySearch = searchQuery.trim().length > 0;
+
+  if (!hasAccess) {
+    return <AccessGate prompts={SEED_PROMPTS} onUnlock={handleUnlock} />;
+  }
 
   return (
     <div className="flex min-h-[100dvh] flex-col bg-base text-fg">
