@@ -1,0 +1,18 @@
+{
+  "title": "Energético apoiado em base preta angular com contraste elevado e fundo sombrio",
+  "category": "produtos",
+  "model": "Nano Banana Pro",
+  "aspectRatio": "3:4",
+  "resultImage": "/prompts/43bd02b9ds.jpg",
+  "referenceImages": [
+    {
+      "src": "/prompts/43bd02b9dhh.jpg",
+      "role": "Imagem de Contexto"
+    },
+    {
+      "src": "/prompts/43bd02b9da.jpg",
+      "role": "Foto do Produto"
+    }
+  ],
+  "promptText": "<generation_task>\n  <objective>\n    Generate a realistic promotional product photograph using the First Reference Image as the strict template for composition, lighting, shadows, surface, and dark studio backdrop, while replacing the beverage container with the energy drink can from the Second Reference Image.\n  </objective>\n\n  <style_and_composition_reference source=\"First Reference Image (Style and Pose)\">\n    <pose_and_attitude>\n      Strictly preserve the exact framing and placement of the First Reference Image: the product stands upright and centered on a dark, slightly angled geometric surface/ledge, with generous negative space above and around it in a vertical portrait composition.\n    </pose_and_attitude>\n    <lighting_and_grading>\n      Moody, high-contrast studio lighting coming from the upper front-left, casting a crisp highlight along the left edge of the container and a clean shadow cast toward the lower right on the dark surface, set against a deep, near-black background.\n    </lighting_and_grading>\n    <camera_and_quality>\n      Clean commercial product photography aesthetic, vertical framing, sharp focus on the energy drink can, subtle natural photographic grain, and soft shadow falloff on the dark ledge and background.\n    </camera_and_quality>\n    <wardrobe_and_styling>\n      Keep the dark angled surface, lighting setup, and deep black background from the First Reference Image intact, replacing only the central product with the energy drink can from the Second Reference Image.\n    </wardrobe_and_styling>\n  </style_and_composition_reference>\n\n  <product_fidelity_reference source=\"Second Reference Image (Product Identity)\">\n    <packaging_retention>\n      Transfer the exact energy drink can design from the Second Reference Image onto the container in the First Reference Image, preserving its exact colors, finish, graphics, logo, and typography without altering or inventing text.\n    </packaging_retention>\n    <proportions_and_orientation>\n      Adapt the energy drink can's proportions and vertical upright stance naturally to the perspective and scale of the product in the First Reference Image, resting cleanly on the dark surface.\n    </proportions_and_orientation>\n  </product_fidelity_reference>\n\n  <execution_instructions>\n    <integration>\n      Do not mirror, flip, or alter the camera angle, surface geometry, lighting direction, or dark background from the First Reference Image. Seamlessly integrate the energy drink can from the Second Reference Image with realistic highlights, contact shadow on the ledge, and natural edge falloff.\n    </integration>\n    <authenticity_checks>\n      Avoid artificial smoothing, plastic sheen distortions, or warped lettering/logos. Preserve authentic material texture, crisp typography, and realistic low-key studio contrast.\n    </authenticity_checks>\n  </execution_instructions>\n</generation_task>"
+}
