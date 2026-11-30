@@ -1,0 +1,18 @@
+{
+  "title": "Fotografia promocional de bebida energética iluminada por raio de sol ou foco em cenário arquitetónico",
+  "category": "produtos",
+  "model": "Nano Banana Pro",
+  "aspectRatio": "3:4",
+  "resultImage": "/prompts/43bd02b9d33.jpg",
+  "referenceImages": [
+    {
+      "src": "/prompts/43bd02b9dç.jpg",
+      "role": "Imagem de Contexto"
+    },
+    {
+      "src": "/prompts/43bd02b9da-1.jpg",
+      "role": "Foto do Produto"
+    }
+  ],
+  "promptText": "<generation_task>\n  <objective>\n    Generate a realistic promotional photograph using the First Reference Image as the strict template for composition, lighting, shadows, atmosphere, camera optics, and environment, while replacing the original product with the energy drink can from the Second Reference Image so it looks physically photographed inside the scene rather than composited.\n  </objective>\n\n  <style_and_composition_reference source=\"First Reference Image (Style and Pose)\">\n    <pose_and_attitude>\n      Strictly preserve the exact placement, angle, tilt, grip or surface contact, and framing of the First Reference Image. Match the exact perspective, scale, and spatial depth of the original object so the can belongs naturally to the scene.\n    </pose_and_attitude>\n    <lighting_and_grading>\n      Make the light from the First Reference Image wrap physically around the cylindrical can: match the exact light direction, hardness or softness, color temperature, highlight roll-off, ambient bounce light, and shadow density/direction on nearby surfaces, hands, or backgrounds.\n    </lighting_and_grading>\n    <camera_and_quality>\n      Match the exact camera characteristics of the First Reference Image: lens focal feel, depth of field and focus falloff, micro-contrast, film/sensor grain, dynamic range, and any environmental effects present in the scene (such as condensation, water splashes, underwater refraction, motion blur, or haze).\n    </camera_and_quality>\n    <wardrobe_and_styling>\n      Keep the entire scene, subject/model, hands, props, surfaces, and background from the First Reference Image intact, replacing only the product container with the energy drink can from the Second Reference Image.\n    </wardrobe_and_styling>\n  </style_and_composition_reference>\n\n  <product_fidelity_reference source=\"Second Reference Image (Product Identity)\">\n    <packaging_retention>\n      Transfer the exact energy drink can design from the Second Reference Image—preserving its colors, graphic layout, logo, and typography accurately without inventing or altering text—while letting the scene's lighting and surface conditions modulate its brightness and contrast naturally.\n    </packaging_retention>\n    <proportions_and_orientation>\n      Adapt the cylindrical proportions, metallic rim/top details, and orientation of the energy drink can naturally to the camera perspective and position of the product in the First Reference Image.\n    </proportions_and_orientation>\n  </product_fidelity_reference>\n\n  <execution_instructions>\n    <integration>\n      Do not mirror, flip, or alter the layout, lighting, or action of the First Reference Image. Ensure realistic contact shadows, edge blending, specular reflections from the surrounding environment, and natural interaction with any hands, water, or surfaces touching the can.\n    </integration>\n    <authenticity_checks>\n      Avoid pasted-on cutout edges, uniform studio lighting that clashes with the scene, plastic CGI sheen, over-smoothing, or warped text/logos. Keep natural metal/matte finish texture, realistic highlights, and authentic photographic imperfection.\n    </authenticity_checks>\n  </execution_instructions>\n</generation_task>"
+}
